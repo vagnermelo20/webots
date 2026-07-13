@@ -1,0 +1,14 @@
+# Webots auto-generated files
+.*/
+*.ka
+*.wbproj
+
+# Controller compilation binaries
+*.o
+*.d
+/controllers/*/*.exe
+/controllers/*/*_node
+
+# If using Python:
+__pycache__/
+*.pyc

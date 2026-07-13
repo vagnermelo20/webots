@@ -1,0 +1,100 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/apartment_structure/protos/Wall.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/adept/pioneer3/protos/Pioneer3dx.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.11866841299556428 0.6796991398101982 0.7238279402581743 0.4733646857612087
+  position -3.690686781216611 -1.6604651774356312 3.5017938051656925
+  follow "floor"
+}
+TexturedBackgroundLight {
+}
+TexturedBackground {
+  texture "dusk"
+}
+Floor {
+}
+DEF x_inferior Wall {
+  translation 0 2.44 0
+  name "wall(4)"
+  size 4.88 0.1 1.07
+}
+DEF Pioneer_3-DX Pioneer3dx {
+  hidden position_0_1 1.1221792513204236e-23
+  hidden position_0_2 1.1221792511626512e-23
+  translation 0 0 0
+  supervisor TRUE
+  extensionSlot [
+    Solid {
+      translation 0 0 0.76
+      children [
+        Pose {
+          translation 0 0 0.6
+          children [
+            DEF qrCode_cima Shape {
+              appearance PBRAppearance {
+                baseColorMap ImageTexture {
+                  url [
+                    "../../../funcoes_importantes/tag36h11_id11.png"
+                  ]
+                }
+              }
+              geometry Box {
+                size 0.2497 0.2497 0.03
+              }
+            }
+          ]
+        }
+        Shape {
+          geometry Cylinder {
+            height 1.1
+            radius 0.07
+          }
+        }
+      ]
+    }
+  ]
+}
+DEF camera Robot {
+  translation 5.00584 -0.440018 5.98275
+  rotation 0.3905890295263836 -0.3534470267186523 -0.8500090642560127 -2.5639053071795863
+  children [
+    Shape {
+      appearance PBRAppearance {
+      }
+      geometry Box {
+        size 0.1 0.3 0.1
+      }
+    }
+    DEF Lente_Camera Camera {
+      translation -0.18 1 0.26
+      name "lente_camera_nome"
+      width 1024
+      height 1024
+    }
+  ]
+  controller "camera_controller"
+  supervisor TRUE
+}
+DEF y_esquerda Wall {
+  translation 2.44 1.22 0
+  rotation 0 0 1 1.5708003061004252
+  name "wall(2)"
+  size 2.44 0.1 1.07
+}
+DEF y_direita Wall {
+  translation -2.44 1.22 0
+  rotation 0 0 1 1.5708003061004252
+  name "wall(3)"
+  size 2.44 0.1 1.07
+}
+DEF x_superior Wall {
+  name "wall(1)"
+  size 4.88 0.1 1.07
+}
